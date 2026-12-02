@@ -44,7 +44,7 @@ The menu installs, updates, uninstalls, diagnoses, tests the display and toggles
 
 ## Packages
 
-Download the `.deb` or `.rpm` from the [latest release](https://github.com/SrPivete/risemode-linux-display/releases/latest).
+Download the `.deb` or `.rpm` from the [releases page](https://github.com/SrPivete/risemode-linux-display/releases). The 0.x releases are pre-releases; the first stable release will be 1.0.0.
 
 ### Debian/Ubuntu
 

@@ -2,6 +2,8 @@
 
 Linux daemon for the **Rise Mode Aura Ice** (and compatible Husky) 7-segment USB display. It reads the real CPU temperature and updates the panel at the same **1 Hz** cadence as the official Windows driver.
 
+> **Pre-1.0:** releases up to 0.3.x are marked as pre-release. The first stable release will be **1.0.0**.
+
 - Device: USB HID `0xAA88:0x8666`
 - Static C11 binary, no GTK, no tray, no runtime dependencies
 - systemd user or system service
