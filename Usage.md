@@ -21,9 +21,9 @@ systemctl --user start rise-mode-lcd
 | `--temp N` | Fixed temperature 0-99 (test/VM) |
 | `--threshold N` | Blinks when the CPU reaches N C or more |
 | `--heartbeat` | Blinks as a watchdog |
-| `--interval MS` | Update interval (default 1000 ms) |
+| `--interval MS` | Update interval (default 1000 ms; below 1000 can fight the panel's ~1 Hz latch) |
 | `--device NAME` | Forces a hidraw (for example `hidraw1`) |
-| `--report MODE` | `auto` (default), `11` (descriptor), `24` or `both` |
+| `--report MODE` | `auto` (default), `11` (descriptor), `24`, or `both` (`24`, then descriptor if it fails) |
 | `-V, --version` | Prints the version |
 | `-h, --help` | Help |
 
@@ -42,7 +42,7 @@ systemctl --user start rise-mode-lcd
 ~/.local/bin/rise-mode-lcd-x86_64 --threshold 80 --heartbeat
 
 # Custom interval and forced device
-~/.local/bin/rise-mode-lcd-x86_64 --interval 500
+~/.local/bin/rise-mode-lcd-x86_64 --interval 2000
 ~/.local/bin/rise-mode-lcd-x86_64 --device hidraw3
 ```
 

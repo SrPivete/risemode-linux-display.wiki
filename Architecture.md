@@ -28,7 +28,7 @@ main.c --> hid.c --> /dev/hidrawN (USB HID, VID 0xAA88 PID 0x8666)
 
 ## Protocol
 
-The descriptor announces an 11-byte output report. Byte 1 is the temperature in degrees Celsius (0-99). `--report 24` and `--report both` exercise the reverse-engineered variant used by the official Windows writer.
+The descriptor announces an 11-byte output report. Byte 1 is the temperature in degrees Celsius (0-99). `--report 24` exercises the reverse-engineered variant used by the official Windows writer; `--report both` tries 24 first, then the descriptor.
 
 ## Build
 
@@ -37,7 +37,7 @@ make
 ./build.sh
 ```
 
-Both compile `src/*.c` with `-Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2`. CI compiles every push to `main` with Zig for `x86_64-linux-musl`. Every tag publishes a static binary, a debug binary, `install.sh`, `SHA256SUMS`, a `.deb` and an `.rpm`.
+Both compile `src/*.c` with `-Wall -Wextra -Werror -fstack-protector-strong -D_FORTIFY_SOURCE=2`. `make test` runs the pure-helper tests (display policy, parsers, report layout). CI compiles every push to `main` with Zig for `x86_64-linux-musl` and runs `make test`. Every tag publishes a static binary, a debug binary, `install.sh`, `SHA256SUMS`, a `.deb` and an `.rpm`.
 
 ## Delivery constraints
 
