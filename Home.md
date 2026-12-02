@@ -23,6 +23,12 @@ For servers and bare metal, use system mode:
 curl -sSL https://raw.githubusercontent.com/SrPivete/risemode-linux-display/main/install.sh | sudo bash -s -- --system
 ```
 
+## Compatibility
+
+Developed and tested on real hardware with the **Husky Glacier 240 mm ARGB (HWT600PT)**. Rise Mode and Husky share the same display hardware (USB HID `0xAA88:0x8666`), so the daemon **works with any Rise Mode or Husky air cooler or water cooler that has the numeric CPU temperature display** — e.g. the Rise Mode Aura Ice family ([official support page](https://risemode.com/suporte)).
+
+> Only the Husky Glacier 240 mm is validated end-to-end; other models are expected to work — please report your results in the issues.
+
 ## Documentation
 
 - [Installation](Installation)
