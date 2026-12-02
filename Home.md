@@ -2,7 +2,7 @@
 
 Linux daemon for the **Rise Mode Aura Ice** (and compatible Husky) 7-segment USB display. It reads the real CPU temperature and updates the panel at the same **1 Hz** cadence as the official Windows driver.
 
-> **Pre-1.0:** releases up to 0.3.x are marked as pre-release. The first stable release will be **1.0.0**.
+> **Stable:** **1.0.0 is the first stable release**, validated on real hardware (Husky Glacier 240 / Xeon E5-2697A v4 bare metal). Earlier 0.x releases remain available as pre-releases.
 
 - Device: USB HID `0xAA88:0x8666`
 - Static C11 binary, no GTK, no tray, no runtime dependencies
@@ -24,6 +24,18 @@ curl -sSL https://raw.githubusercontent.com/SrPivete/risemode-linux-display/main
 ```
 
 ## Compatibility
+
+### CPUs
+
+| CPU family | Sensor source | Status |
+|---|---|---|
+| Intel (`coretemp`) | Average of `Core N` channels | Validated on bare metal (Xeon E5-2697A v4, stress vs `sensors`/`btop`) |
+| AMD (`k10temp`, `zenpower`) | `Tdie` → `Tccd` → `Tctl` | Supported by code, awaiting community reports |
+| Other / VMs | Thermal zones (`x86_pkg_temp`) | Fallback path |
+
+System: **x86_64 Linux** (static musl binary). ARM/aarch64 builds are not provided yet.
+
+### Coolers
 
 Developed and tested on real hardware with the **Husky Glacier 240 mm ARGB (HWT600PT)**. Rise Mode and Husky share the same display hardware (USB HID `0xAA88:0x8666`), so the daemon **works with any Rise Mode or Husky air cooler or water cooler that has the numeric CPU temperature display** — e.g. the Rise Mode Aura Ice family ([official support page](https://risemode.com/suporte)).
 
