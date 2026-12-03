@@ -4,7 +4,7 @@
 
 ```bash
 # Sensors and hidraw interfaces
-~/.local/bin/rise-mode-lcd-x86_64 --probe
+/usr/bin/rise-mode-lcd-x86_64 --probe
 
 # Full installer diagnosis (binary, udev, service, sensors, test write)
 ./install.sh doctor

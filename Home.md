@@ -14,7 +14,7 @@ Linux daemon for the **Rise Mode Aura Ice** (and compatible Husky) 7-segment USB
 ## Install
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/SrPivete/risemode-linux-display/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/SrPivete/risemode-linux-display/main/install.sh | sudo bash -s --
 ```
 
 For servers and bare metal, use system mode:

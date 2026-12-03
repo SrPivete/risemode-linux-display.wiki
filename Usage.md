@@ -1,15 +1,15 @@
 # Usage
 
-The installed binary is `~/.local/bin/rise-mode-lcd-x86_64` in user mode and `/usr/bin/rise-mode-lcd-x86_64` in system mode.
+The installed binary is `/usr/bin/rise-mode-lcd-x86_64` (system-wide, systemd service).
 
 ## Quick test
 
 Stop the daemon first: it writes to the panel every second and would overwrite a manual value.
 
 ```bash
-systemctl --user stop rise-mode-lcd
-~/.local/bin/rise-mode-lcd-x86_64 --temp 42 --once
-systemctl --user start rise-mode-lcd
+sudo systemctl stop rise-mode-lcd
+/usr/bin/rise-mode-lcd-x86_64 --temp 42 --once
+sudo systemctl start rise-mode-lcd
 ```
 
 ## Flags
@@ -31,30 +31,29 @@ systemctl --user start rise-mode-lcd
 
 ```bash
 # Sensor and hidraw diagnosis
-~/.local/bin/rise-mode-lcd-x86_64 --probe
+/usr/bin/rise-mode-lcd-x86_64 --probe
 
 # Protocol diagnosis with the daemon stopped
-~/.local/bin/rise-mode-lcd-x86_64 --temp 42 --once --report 11
-~/.local/bin/rise-mode-lcd-x86_64 --temp 42 --once --report 24
-~/.local/bin/rise-mode-lcd-x86_64 --temp 42 --once --report both
+/usr/bin/rise-mode-lcd-x86_64 --temp 42 --once --report 11
+/usr/bin/rise-mode-lcd-x86_64 --temp 42 --once --report 24
+/usr/bin/rise-mode-lcd-x86_64 --temp 42 --once --report both
 
 # Thermal alert and watchdog
-~/.local/bin/rise-mode-lcd-x86_64 --threshold 80 --heartbeat
+/usr/bin/rise-mode-lcd-x86_64 --threshold 80 --heartbeat
 
 # Custom interval and forced device
-~/.local/bin/rise-mode-lcd-x86_64 --interval 2000
-~/.local/bin/rise-mode-lcd-x86_64 --device hidraw3
+/usr/bin/rise-mode-lcd-x86_64 --interval 2000
+/usr/bin/rise-mode-lcd-x86_64 --device hidraw3
 ```
 
 ## Service
 
 ```bash
-systemctl --user status rise-mode-lcd
-systemctl --user restart rise-mode-lcd
+systemctl status rise-mode-lcd
+systemctl restart rise-mode-lcd
 journalctl --user -u rise-mode-lcd -f
 ```
 
-In system mode, drop `--user`.
 
 ## Error display
 
